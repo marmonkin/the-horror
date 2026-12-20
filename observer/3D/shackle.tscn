@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://fwiujkpv0acs"]
+
+[node name="Shackle" type="CSGPolygon3D" unique_id=1786878166]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
+polygon = PackedVector2Array(-3, 0, -2, 2, -1, 3, 1, 3, 2, 2, 3, 0, 4, 0, 4, 1, 3, 3, 2, 4, 0.0075543877, 4.371825, -2, 4, -3, 3, -4, 1, -4, 0)
+smooth_faces = true

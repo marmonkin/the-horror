@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bfqib2ywvmtdn"]
+
+[ext_resource type="Script" uid="uid://clof6wkk20qhk" path="res://common/clickable.gd" id="1_kmx53"]
+[ext_resource type="PackedScene" uid="uid://fwiujkpv0acs" path="res://3D/shackle.tscn" id="2_esksm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kmx53"]
+size = Vector3(0.20898438, 0.10461426, 0.09814453)
+
+[node name="LShackle" type="Node3D" unique_id=486023477]
+
+[node name="Clickable" type="Area3D" parent="." unique_id=355583570]
+script = ExtResource("1_kmx53")
+metadata/_custom_type_script = "uid://clof6wkk20qhk"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Clickable" unique_id=1926384015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03729248, 0.0056152344)
+shape = SubResource("BoxShape3D_kmx53")
+
+[node name="shackle_pivot" type="Node3D" parent="." unique_id=1951497897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06468782, 0, 0)
+
+[node name="Shackle" parent="shackle_pivot" unique_id=1786878166 instance=ExtResource("2_esksm")]
+transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, 0.06468782, 0, 0)

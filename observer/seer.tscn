@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dfxeps6q20ljw"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4nw1h"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_y17sm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yjbqk"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yjbqk"]
+
+[node name="Seer" type="Node3D" unique_id=45411222]
+
+[node name="Body" type="Node3D" parent="." unique_id=13040770]
+
+[node name="Cube" type="MeshInstance3D" parent="Body" unique_id=1345605778]
+mesh = SubResource("BoxMesh_4nw1h")
+
+[node name="Eye" type="Node3D" parent="Body" unique_id=900324047]
+
+[node name="Iris" type="MeshInstance3D" parent="Body/Eye" unique_id=247588001]
+transform = Transform3D(0.665, 0, 0, 0, 0.665, 0, 0, 0, 0.665, 0, 0, -0.2628517)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_y17sm")
+surface_material_override/0 = SubResource("StandardMaterial3D_yjbqk")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Body/Eye" unique_id=1787095451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5669646)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Body/Eye" unique_id=1139337524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.45855772)
+light_color = Color(1, 0.026892304, 0, 1)
+light_energy = 16.0
+light_volumetric_fog_energy = 16.0
+shadow_enabled = true
+spot_range = 588.133
+spot_angle = 8.730796
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=219273039]
+mesh = SubResource("BoxMesh_yjbqk")
