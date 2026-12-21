@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://dfxeps6q20ljw"]
 
+[ext_resource type="Script" uid="uid://d3o8lnwq4ilxk" path="res://seer_brain.gd" id="1_e6bkm"]
+[ext_resource type="Script" uid="uid://d2j3rnp3wqacr" path="res://shaker.gd" id="1_yjbqk"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_4nw1h"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_y17sm"]
@@ -11,8 +14,10 @@ albedo_color = Color(0, 0, 0, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_yjbqk"]
 
 [node name="Seer" type="Node3D" unique_id=45411222]
+script = ExtResource("1_e6bkm")
 
 [node name="Body" type="Node3D" parent="." unique_id=13040770]
+script = ExtResource("1_yjbqk")
 
 [node name="Cube" type="MeshInstance3D" parent="Body" unique_id=1345605778]
 mesh = SubResource("BoxMesh_4nw1h")
@@ -38,4 +43,11 @@ spot_range = 588.133
 spot_angle = 8.730796
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=219273039]
+visible = false
 mesh = SubResource("BoxMesh_yjbqk")
+
+[node name="Timer" type="Timer" parent="." unique_id=992719060]
+wait_time = 4.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

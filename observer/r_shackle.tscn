@@ -27,7 +27,8 @@ shape = SubResource("BoxShape3D_6qbi5")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
 
 [node name="Shackle" parent="shackle_pivot" unique_id=1786878166 instance=ExtResource("1_7iak7")]
-transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, -1.5, 0, 0.2)
+transform = Transform3D(0.24999999, 0, 0, 0, 0.34999996, 0, 0, 0, 0.34999996, -1.5, 0, 0.2)
+polygon = PackedVector2Array(-3, 0, -2, 2, -1, 3, 1, 3, 2, 2, 3, 0, 4, 0, 4, 1, 3, 3, 2, 4, 0, 4, -2, 4, -3, 3, -4, 1, -4, 0)
 
 [connection signal="clicked_left" from="Clickable" to="." method="_on_clickable_clicked_left"]
 [connection signal="clicked_right" from="Clickable" to="." method="_on_clickable_clicked_right"]

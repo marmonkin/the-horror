@@ -349,8 +349,9 @@ modulate = Color(18.892157, 18.892157, 18.892157, 1)
 scale = Vector2(0.059, 0.059)
 texture = ExtResource("2_0xm2m")
 
-[node name="Seer" parent="." unique_id=45411222 instance=ExtResource("4_1bvp3")]
+[node name="Seer" parent="." unique_id=45411222 node_paths=PackedStringArray("look_spots") instance=ExtResource("4_1bvp3")]
 transform = Transform3D(-14.999999, 0, -1.3113414e-06, -5.55693e-07, 13.586622, 6.3563886, 1.1877801e-06, 6.3563886, -13.586622, 0, 32, -64)
+look_spots = [NodePath("../Looking spots/Marker3D"), NodePath("../Looking spots/Marker3D2"), NodePath("../Looking spots/Marker3D3"), NodePath("../Looking spots/Marker3D4")]
 
 [node name="UrbanMan_CityFolks_PolyMate" type="Node3D" parent="." unique_id=13688230]
 transform = Transform3D(-5, 0, -4.371139e-07, 0, 5, 0, 4.371139e-07, 0, -5, 0, -5, 3)
@@ -595,9 +596,9 @@ bones/29/name = "forearm_stretch.r"
 bones/29/parent = 27
 bones/29/rest = Transform3D(0.965543, -0.26024368, 1.4581216e-06, 0.26024365, 0.9655431, 2.3256775e-06, -2.0131215e-06, -1.8660749e-06, 1.0000001, 1.3113022e-06, 25.697617, -4.378787e-05)
 bones/29/enabled = true
-bones/29/position = Vector3(-7.0451927, 28.49162, -2.561132)
-bones/29/rotation = Quaternion(-0.15971626, 0.09242816, 0.46439955, 0.8661875)
-bones/29/scale = Vector3(0.99999946, 1.0000007, 1)
+bones/29/position = Vector3(-6.211151, 27.973976, -2.3702915)
+bones/29/rotation = Quaternion(-0.15971623, 0.09242815, 0.46439955, 0.8661875)
+bones/29/scale = Vector3(0.99999934, 1.0000006, 1)
 bones/29/skin_scale = Vector3(1, 1, 1)
 bones/30/name = "forearm_twist.r"
 bones/30/parent = 29
@@ -864,9 +865,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39405262, 0.48515624)
 size = Vector3(6.868164, 1, 1)
 
 [node name="RShackle" parent="Table" unique_id=198865808 instance=ExtResource("4_lquwl")]
-transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 1.9, 0.5, 0.19999999)
+transform = Transform3D(0.33, 0, 0, 0, 0.33, 0, 0, 0, 0.33, 1.931, 0.5, 0.3)
 jitter_strength = 0.2
 
 [node name="RShackle2" parent="Table" unique_id=1985004573 instance=ExtResource("4_lquwl")]
-transform = Transform3D(-0.4, 0, -6.039832e-08, 0, 0.4, 0, 6.039832e-08, 0, -0.4, -1.9, 0.5, 0.19999999)
+transform = Transform3D(-0.33, 0, -4.9828618e-08, 0, 0.33, 0, 4.9828618e-08, 0, -0.33, -1.8379999, 0.5, 0.3)
 jitter_strength = 0.2
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Table" unique_id=21855424]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 7, -3.059797e-07)
+light_energy = 6.838
+spot_range = 10.0
+spot_angle = 31.500717
+
+[node name="Looking spots" type="Node3D" parent="." unique_id=1674229391]
+
+[node name="Marker3D" type="Marker3D" parent="Looking spots" unique_id=2132000522]
+
+[node name="Marker3D2" type="Marker3D" parent="Looking spots" unique_id=1896697423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -128)
+
+[node name="Marker3D3" type="Marker3D" parent="Looking spots" unique_id=937884172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, -64)
+
+[node name="Marker3D4" type="Marker3D" parent="Looking spots" unique_id=506932502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, -64)
