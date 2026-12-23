@@ -350,7 +350,7 @@ scale = Vector2(0.059, 0.059)
 texture = ExtResource("2_0xm2m")
 
 [node name="Seer" parent="." unique_id=45411222 node_paths=PackedStringArray("look_spots") instance=ExtResource("4_1bvp3")]
-transform = Transform3D(-14.999999, 0, -1.3113414e-06, -5.55693e-07, 13.586622, 6.3563886, 1.1877801e-06, 6.3563886, -13.586622, 0, 32, -64)
+transform = Transform3D(-14.999999, -5.541969e-07, 1.188479e-06, 0, 13.594616, 6.3392735, -1.3113415e-06, 6.3392735, -13.594616, 0, 32, -64)
 look_spots = [NodePath("../Looking spots/Marker3D"), NodePath("../Looking spots/Marker3D2"), NodePath("../Looking spots/Marker3D3"), NodePath("../Looking spots/Marker3D4")]
 
 [node name="UrbanMan_CityFolks_PolyMate" type="Node3D" parent="." unique_id=13688230]

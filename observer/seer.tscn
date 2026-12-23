@@ -15,6 +15,7 @@ albedo_color = Color(0, 0, 0, 1)
 
 [node name="Seer" type="Node3D" unique_id=45411222]
 script = ExtResource("1_e6bkm")
+max_spin_speed = 1.5
 
 [node name="Body" type="Node3D" parent="." unique_id=13040770]
 script = ExtResource("1_yjbqk")
@@ -46,8 +47,15 @@ spot_angle = 8.730796
 visible = false
 mesh = SubResource("BoxMesh_yjbqk")
 
-[node name="Timer" type="Timer" parent="." unique_id=992719060]
+[node name="Sleep timer" type="Timer" parent="." unique_id=992719060]
 wait_time = 4.0
+one_shot = true
 autostart = true
 
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[node name="Look timer" type="Timer" parent="." unique_id=1144180431]
+wait_time = 4.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Sleep timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Look timer" to="." method="_on_timer_timeout"]
