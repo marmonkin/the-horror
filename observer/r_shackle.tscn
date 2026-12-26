@@ -3,9 +3,13 @@
 [ext_resource type="Script" uid="uid://bk37l40qcbc4x" path="res://r_shackle_script.gd" id="1_6qbi5"]
 [ext_resource type="PackedScene" uid="uid://fwiujkpv0acs" path="res://3D/shackle.tscn" id="1_7iak7"]
 [ext_resource type="Script" uid="uid://clof6wkk20qhk" path="res://common/clickable.gd" id="1_08hbm"]
+[ext_resource type="Script" uid="uid://cdxdvpxj7uimq" path="res://shackle_shake.gd" id="3_a7ri0"]
+[ext_resource type="Script" uid="uid://b1p1x6id6olo8" path="res://click_bar.gd" id="4_gap06"]
+[ext_resource type="Texture2D" uid="uid://ba4userm6ofww" path="res://2D/mouse_left.png" id="4_wv10m"]
+[ext_resource type="Texture2D" uid="uid://bhiyhdi2sbj15" path="res://2D/mouse_right.png" id="5_gap06"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6qbi5"]
-size = Vector3(3.5, 1.9, 0.8)
+size = Vector3(2.5, 1.6, 0.8)
 
 [node name="RShackle" type="Node3D" unique_id=198865808]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
@@ -20,15 +24,61 @@ script = ExtResource("1_08hbm")
 metadata/_custom_type_script = "uid://clof6wkk20qhk"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Clickable" unique_id=1384033355]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011010647, 0.9382812, -0.005957037)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011010647, 0.7882812, -0.005957037)
 shape = SubResource("BoxShape3D_6qbi5")
 
-[node name="shackle_pivot" type="Node3D" parent="." unique_id=2078579215]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
+[node name="ShacklePivot" type="Node3D" parent="." unique_id=2078579215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, 0)
+script = ExtResource("3_a7ri0")
 
-[node name="Shackle" parent="shackle_pivot" unique_id=1786878166 instance=ExtResource("1_7iak7")]
-transform = Transform3D(0.24999999, 0, 0, 0, 0.34999996, 0, 0, 0, 0.34999996, -1.5, 0, 0.2)
+[node name="Shackle" parent="ShacklePivot" unique_id=1786878166 instance=ExtResource("1_7iak7")]
+transform = Transform3D(0.24999999, 0, 0, 0, 0.34999996, 0, 0, 0, 0.34999996, -0.9, 0, 0.2)
 polygon = PackedVector2Array(-3, 0, -2, 2, -1, 3, 1, 3, 2, 2, 3, 0, 4, 0, 4, 1, 3, 3, 2, 4, 0, 4, -2, 4, -3, 3, -4, 1, -4, 0)
 
-[connection signal="clicked_left" from="Clickable" to="." method="_on_clickable_clicked_left"]
-[connection signal="clicked_right" from="Clickable" to="." method="_on_clickable_clicked_right"]
+[node name="ClickBar" type="Node3D" parent="." unique_id=1729387398]
+script = ExtResource("4_gap06")
+
+[node name="Sprite3D" type="Sprite3D" parent="ClickBar" unique_id=416179550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+billboard = 1
+
+[node name="SubViewport" type="SubViewport" parent="ClickBar" unique_id=1548173011]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(512, 64)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ClickBar/SubViewport" unique_id=11364414]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="ClickBar/SubViewport/HBoxContainer" unique_id=349821807]
+custom_minimum_size = Vector2(64, 64)
+propagate_maximum_size = true
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_wv10m")
+
+[node name="TextureRect2" type="TextureRect" parent="ClickBar/SubViewport/HBoxContainer" unique_id=202905408]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_gap06")
+
+[node name="TextureRect3" type="TextureRect" parent="ClickBar/SubViewport/HBoxContainer" unique_id=1885039113]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_wv10m")
+
+[connection signal="clicked_left" from="Clickable" to="ShacklePivot" method="_on_clickable_clicked_left"]
+[connection signal="clicked_left" from="Clickable" to="ClickBar" method="_on_clickable_clicked_left"]
+[connection signal="clicked_right" from="Clickable" to="ShacklePivot" method="_on_clickable_clicked_right"]
+[connection signal="clicked_right" from="Clickable" to="ClickBar" method="_on_clickable_clicked_right"]
+[connection signal="raycast_entered" from="Clickable" to="ClickBar" method="_on_clickable_raycast_entered"]
+[connection signal="raycast_exited" from="Clickable" to="ClickBar" method="_on_clickable_raycast_exited"]
+[connection signal="minimum_size_changed" from="ClickBar/SubViewport/HBoxContainer" to="ClickBar" method="_on_h_box_container_minimum_size_changed"]
